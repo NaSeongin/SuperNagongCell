@@ -2,7 +2,7 @@
    - 인터넷이 되면 항상 새 버전을 먼저 받아 보고(3초 넘으면 저장된 것으로), 받은 것은 다시 저장
    - 인터넷이 안 되면 저장된 것으로 실행
    - 버전을 올릴 때 CACHE 이름을 바꾸면 옛 저장본은 지워짐 */
-const CACHE = 'ngadv-v3.1';
+const CACHE = 'ngadv-v3.2';
 const CORE = ['./', 'index.html', 'game.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-180.png', 'img/hero.webp', 'img/qr.png'];
 
