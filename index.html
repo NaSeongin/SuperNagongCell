@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>전기기능사 어드벤처 · 앱 받기</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14243f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="전기 어드벤처">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta property="og:title" content="전기기능사 어드벤처">
+<meta property="og:description" content="전기기능사 용어로 겨루는 학습 대전 게임 · 나주공업고등학교 팀 슈퍼나공셀">
+<meta property="og:image" content="img/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<script>
+/* 홈 화면 아이콘으로 열면 이 화면을 건너뛰고 바로 게임 */
+if(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone)location.replace('game.html');
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:#14243f;color:#fff;font-family:Jua,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;-webkit-text-size-adjust:100%}
+body{display:flex;flex-direction:column;align-items:center;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
+.hero{position:relative;width:100%;max-width:720px;aspect-ratio:16/10;background:url(img/hero.webp) center/cover;border-bottom:4px solid #000}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(20,36,63,.95))}
+.ttl{position:absolute;left:0;right:0;bottom:12px;z-index:1;text-align:center}
+.ttl h1{font-weight:400;font-size:clamp(30px,8.5vw,52px);color:#ffd84a;-webkit-text-stroke:6px #1a1a1a;paint-order:stroke fill;line-height:1.05;letter-spacing:-.5px}
+.ttl p{margin-top:4px;font-size:clamp(14px,3.6vw,18px);color:#cfe3ff}
+main{width:100%;max-width:520px;padding:18px 16px 0;display:flex;flex-direction:column;gap:14px}
+.card{background:linear-gradient(#2e6fd2,#2457b4);border:4px solid #000;border-radius:20px;padding:18px 16px;box-shadow:inset 0 3px 0 rgba(255,255,255,.25),0 6px 0 rgba(0,0,0,.4)}
+.card h2{font-weight:400;font-size:22px;margin-bottom:10px;-webkit-text-stroke:4px #0c2a5a;paint-order:stroke fill}
+.card p{font-size:16px;line-height:1.45;color:#e6eefc}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin-top:12px;border:4px solid #000;border-radius:16px;font:400 24px Jua,sans-serif;color:#fff;cursor:pointer;text-decoration:none;-webkit-text-stroke:5px #3a2408;paint-order:stroke fill;background:linear-gradient(#fff07a,#ffc21a 60%,#f0a20f);box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 6px 0 rgba(0,0,0,.45)}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.big[disabled]{filter:grayscale(.8) brightness(.8)}
+.big.green{background:linear-gradient(#9cf25a,#4fc326 55%,#36a018);-webkit-text-stroke-color:#144a08}
+.big.blue{background:linear-gradient(#5aa8ff,#2f7be6);-webkit-text-stroke-color:#0c2a5a;font-size:21px;min-height:56px}
+ol.steps{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:4px}
+ol.steps li{display:flex;align-items:center;gap:12px;background:rgba(10,20,60,.35);border-radius:14px;padding:10px 12px;font-size:17px;line-height:1.35}
+ol.steps b.n{flex:none;width:34px;height:34px;border-radius:50%;background:#ffd84a;color:#3a2408;display:grid;place-items:center;font-weight:400;font-size:20px;border:3px solid #000}
+ol.steps svg{flex:none;width:30px;height:30px;background:#fff;border-radius:8px;padding:4px}
+.qr{display:flex;gap:16px;align-items:center}.qr img{width:150px;height:150px;border-radius:12px;border:4px solid #000;background:#fff;image-rendering:pixelated}
+.note{font-size:14px!important;color:#b9cbe6!important}
+.done{color:#9cf25a!important;font-size:18px!important}
+.mini{background:rgba(10,20,60,.45);border:3px solid #0a1430;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.5;color:#cfe3ff}
+.mini b{color:#fff;font-weight:400}
+footer{margin-top:18px;text-align:center;font-size:13px;color:#8fa6c8;line-height:1.6}
+footer a{color:#cfe3ff}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="hero"><div class="ttl"><h1>전기기능사<br>어드벤처</h1><p>용어로 겨루는 전기 학습 대전 게임</p></div></div>
+<main>
+  <!-- 카카오톡·인스타 등 앱 안에서 열었을 때 -->
+  <section class="card" id="c-inapp" hidden>
+    <h2>⚠️ 다른 브라우저로 열어 주세요</h2>
+    <p>카카오톡 같은 앱 안에서는 <b>설치가 안 되고</b> 기록도 따로 저장돼요.</p>
+    <button class="big" id="b-ext">🌐 크롬·사파리로 열기</button>
+    <p class="note" id="t-ext" style="margin-top:10px">안 되면 오른쪽 위(또는 아래) <b>⋮ / ⋯</b> 메뉴 → <b>다른 브라우저로 열기</b></p>
+    <button class="big blue" id="b-copy">🔗 주소 복사하기</button>
+  </section>
+  <!-- 안드로이드 -->
+  <section class="card" id="c-and" hidden>
+    <h2>📲 앱처럼 설치하기</h2>
+    <p>버튼을 누르고 <b>설치</b>를 한 번 더 누르면 홈 화면에 아이콘이 생겨요.</p>
+    <button class="big green" id="b-inst" disabled>📲 앱 설치</button>
+    <p class="note" id="t-wait" style="margin-top:10px">설치 준비 중…</p>
+    <ol class="steps" id="t-and" hidden style="margin-top:12px">
+      <li><b class="n">1</b><span>크롬 오른쪽 위 <b>⋮</b> 메뉴를 눌러요</span></li>
+      <li><b class="n">2</b><span><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요</span></li>
+      <li><b class="n">3</b><span>홈 화면의 <b>전기 어드벤처</b> 아이콘으로 열어요</span></li>
+    </ol>
+    <p class="done" id="t-done" hidden style="margin-top:10px">✅ 설치 완료! 홈 화면의 아이콘으로 열어요.</p>
+  </section>
+  <!-- 아이폰·아이패드 -->
+  <section class="card" id="c-ios" hidden>
+    <h2>📲 홈 화면에 추가하기</h2>
+    <ol class="steps">
+      <li><b class="n">1</b><svg viewBox="0 0 24 24" fill="none" stroke="#1d6fe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>사파리 아래(또는 위)의 <b>공유</b> 버튼을 눌러요</span></li>
+      <li><b class="n">2</b><svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>아래로 내려 <b>홈 화면에 추가</b>를 눌러요</span></li>
+      <li><b class="n">3</b><span>오른쪽 위 <b>추가</b>를 누르면 끝! 홈 화면 아이콘으로 열어요</span></li>
+    </ol>
+    <p class="note" id="t-ios" style="margin-top:10px">사파리로 여는 것을 추천해요.</p>
+  </section>
+  <!-- 컴퓨터 -->
+  <section class="card" id="c-pc" hidden>
+    <h2>📱 휴대폰으로 찍어요</h2>
+    <div class="qr"><img src="img/qr.png" alt="게임 주소 QR 코드"><p>휴대폰 카메라로 이 QR을 찍으면 설치 화면이 열려요.<br><br>컴퓨터에서는 아래 버튼으로 바로 할 수 있어요.</p></div>
+  </section>
+  <a class="big blue" href="game.html" id="b-play">▶ 설치 없이 바로 하기</a>
+  <div class="mini">
+    · 처음 한 번 약 <b>5MB</b>를 받아요 (와이파이 추천). 다음부터는 빨라요.<br>
+    · 게임 기록은 <b>이 폰</b>에 저장돼요. 폰을 바꾸면 게임 안 <b>프로필 → 기록 옮기기 코드</b>를 써요.<br>
+    · 이름은 별명만 써요. 실제 이름은 넣지 마세요.
+  </div>
+</main>
+<footer>나주공업고등학교 · 팀 슈퍼나공셀<br><span id="ver">v3.0</span> · <a href="versions/">지난 버전</a></footer>
+<script>
+const $=s=>document.querySelector(s),ua=navigator.userAgent;
+const inapp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|everytimeApp|DaumApps|wv\)/i.test(ua);
+const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const android=/Android/i.test(ua);
+const url=location.href.split('#')[0].split('?')[0];
+if(inapp){$('#c-inapp').hidden=false;
+  if(/KAKAOTALK/i.test(ua))$('#b-ext').onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url)};
+  else if(android)$('#b-ext').onclick=()=>{location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'};
+  else $('#b-ext').hidden=true;
+  $('#b-copy').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{$('#b-copy').textContent='✅ 복사했어요! 브라우저에 붙여 넣어요'},()=>prompt('이 주소를 복사해요',url))};
+}else if(ios){$('#c-ios').hidden=false;if(!/Safari/.test(ua)||/CriOS|FxiOS|EdgiOS/.test(ua))$('#t-ios').textContent='지금 브라우저에서 안 되면 사파리로 열어 주세요.'}
+else if(android){$('#c-and').hidden=false;
+  let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('#b-inst').disabled=false;$('#t-wait').hidden=true});
+  $('#b-inst').onclick=async()=>{if(!ev)return;ev.prompt();const r=await ev.userChoice;ev=null;$('#b-inst').disabled=true;if(r.outcome!=='accepted'){$('#t-and').hidden=false}};
+  addEventListener('appinstalled',()=>{$('#t-done').hidden=false;$('#b-inst').hidden=true;$('#t-wait').hidden=true;$('#t-and').hidden=true});
+  setTimeout(()=>{if(!ev&&$('#t-done').hidden){$('#t-wait').textContent='버튼이 안 켜지면 아래처럼 해요. (이미 설치했다면 홈 화면 아이콘으로 열어요)';$('#t-and').hidden=false}},3000);
+}else{$('#c-pc').hidden=false}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
