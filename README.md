@@ -13,7 +13,7 @@
 | `game.html` | 최신 게임 (한 파일) |
 | `versions/` | 버전별로 고치지 않고 남겨 둔 파일 |
 | `manifest.webmanifest` · `sw.js` | 웹앱 설치 정보 · 폰에 저장해 두기 |
-| `icons/` · `img/` | 임시 아이콘 · 첫 화면 그림 · QR |
+| `icons/` · `img/` | 앱 아이콘 · 첫 화면 그림 · QR |
 
 ## 새 버전 올리는 법
 1. `game.html`을 새 버전으로 바꾸고, 같은 파일을 `versions/버전.html`로 추가
